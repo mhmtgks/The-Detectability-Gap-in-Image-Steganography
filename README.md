@@ -8,6 +8,8 @@
   
 [güven_testi](güven_testi.ipynb)  : iç değerlendirme raporunda istenen güven testlerinin bulunduğu not defteri  
 
+kodda bazı tekrarlayan kısımları copy paste yaptığım için bazı print komutları içindeki yazılar kopyaladığımdaki haliyle kalmış olabilir ona riayet etmek yerine kodun içindeki networkün class name ine göre riayet edilmeli.  
+
 Readme dosyasını son gönderimden önce hangi dosya yapısıyla çalıştırılması gerektiğini aşağıdaki örneğe benzer şekilde tekrardan düzenleyeceğim
 
 ```
