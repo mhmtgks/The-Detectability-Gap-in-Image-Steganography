@@ -19,10 +19,10 @@ Tüm stego görüntüler [0, 1] aralığına kırpılır.
 
 | Notebook | Ortam | Ne yapar | Ürettiği tablo |
 |---|---|---|---|
-| `Finetuning_training_guncel.ipynb` | Colab | 11 öğrenmeli yöntemi 0.4 bpp ile eğitir. CRoSS, StableSig ve diğerleri sıfırdan eğitilir; DiffStega Phase 1 ağırlığından fine-tune edilir. | Tablo 3 (eğitim rejimi) |
-| `SRNET_train_guncel.ipynb` | Colab | S-UNIWARD stego'larını üretir ve her yöntem için ayrı bir SRNet dedektörü eğitir (5 epok, 900/100 eğitim/doğrulama). | Tablo 8, Tablo 10 |
-| `Experiment_1_guncel.ipynb` | Colab | BOWS2 test kümesinde PSNR, SSIM, BER, CPU/GPU kullanımı ve SRNet Accuracy/AUC değerlerini ölçer. | Tablo 4 |
-| `Kaggle_PhaseB_guncel.ipynb` | Kaggle | BOSSBase, BOWS2, Android ve iOS üzerinde SRNet değerlendirmesi yapar: Val AUC (%95 güven aralığı), Stego Recall, Cover FPR, P_E, TPR@%5FPR. | Tablo 5, 6, 7, 9, 11, 12 |
+| `Finetuning_training.ipynb` | Colab | 11 öğrenmeli yöntemi 0.4 bpp ile eğitir. CRoSS, StableSig ve diğerleri sıfırdan eğitilir; DiffStega Phase 1 ağırlığından fine-tune edilir. | Tablo 3 (eğitim rejimi) |
+| `SRNET_train.ipynb` | Colab | S-UNIWARD stego'larını üretir ve her yöntem için ayrı bir SRNet dedektörü eğitir (5 epok, 900/100 eğitim/doğrulama). | Tablo 8, Tablo 10 |
+| `Experiment.ipynb` | Colab | BOWS2 test kümesinde PSNR, SSIM, BER, CPU/GPU kullanımı ve SRNet Accuracy/AUC değerlerini ölçer. | Tablo 4 |
+| `Kaggle_PhaseB.ipynb` | Kaggle | BOSSBase, BOWS2, Android ve iOS üzerinde SRNet değerlendirmesi yapar: Val AUC (%95 güven aralığı), Stego Recall, Cover FPR, P_E, TPR@%5FPR. | Tablo 5, 6, 7, 9, 11, 12 |
 
 ### Makale tabloları
 
@@ -30,28 +30,28 @@ Tüm stego görüntüler [0, 1] aralığına kırpılır.
 |---|---|---|
 | Tablo 1 | Veri kaynağı başına görüntü bölümleri (SRNet havuzu 900/100, Phase 2 eğitim, değerlendirme) | Notebook'lardaki veri hazırlama hücreleri (`first*_1000_images*` klasörleri, Kaggle `[1900:]`, `[71:371]`, `[48:248]` dilimleri) |
 | Tablo 2 | Değerlendirilen yöntemler, faz ve veri setleri | Tüm notebook'lardaki yöntem sınıfları |
-| Tablo 3 | Her yöntemin mesaj formatının 0.4 bpp'ye uyarlanması ve eğitim rejimi | Ortak bileşenler hücresi ve yöntem sınıfları; eğitim: `Finetuning_training_guncel.ipynb` |
-| Tablo 4 | Phase 1 (fine-tuning olmadan) PSNR, SSIM, BER, Recall | `Experiment_1_guncel.ipynb`; `DCTSteganography(phase=1)`, `DIFFSTEGA_PHASE = 1` ve pretrained ağırlıklarla; notebook yalnızca BOWS2'yi okur, BOSSBase ve Android için dataloader değiştirilerek tekrar çalıştırılır |
-| Tablo 5 | Phase 2 yöntem ortalamaları (4 veri seti) | `Kaggle_PhaseB_guncel.ipynb` → `alldataset_srnet_b3_metrics.csv`, veri setleri üzerinden ortalama |
-| Tablo 6 | Phase 2 veri seti başına PSNR, SSIM, BER, Recall | `Kaggle_PhaseB_guncel.ipynb` → `alldataset_srnet_b3_metrics.csv` |
+| Tablo 3 | Her yöntemin mesaj formatının 0.4 bpp'ye uyarlanması ve eğitim rejimi | Ortak bileşenler hücresi ve yöntem sınıfları; eğitim: `Finetuning_training.ipynb` |
+| Tablo 4 | Phase 1 (fine-tuning olmadan) PSNR, SSIM, BER, Recall | `Experiment.ipynb`; `DCTSteganography(phase=1)`, `DIFFSTEGA_PHASE = 1` ve pretrained ağırlıklarla; notebook yalnızca BOWS2'yi okur, BOSSBase ve Android için dataloader değiştirilerek tekrar çalıştırılır |
+| Tablo 5 | Phase 2 yöntem ortalamaları (4 veri seti) | `Kaggle_PhaseB.ipynb` → `alldataset_srnet_b3_metrics.csv`, veri setleri üzerinden ortalama |
+| Tablo 6 | Phase 2 veri seti başına PSNR, SSIM, BER, Recall | `Kaggle_PhaseB.ipynb` → `alldataset_srnet_b3_metrics.csv` |
 | Tablo 7 | Phase 2 kaynak başına geleneksel / öğrenmeli grup ortalamaları | `alldataset_srnet_b3_metrics.csv` gruplanarak |
-| Tablo 8 | SRNet Val AUC (900/100), 4 veri seti | `SRNET_train_guncel.ipynb`; her veri seti için `dataset_path` / `dataset_name` değiştirilerek, son epoktaki Val AUC |
-| Tablo 9 | BOSSBase ablasyonu: 3 seed (42, 123, 2026), float32 / uint8 | `Kaggle_PhaseB_guncel.ipynb`; `quantize_mode`, `compute_steganalysis_metrics`, `bootstrap_ci_95` |
-| Tablo 10 | Eğitim bütçesi ölçekleme (5–100 epok, S-UNIWARD 200) | `SRNET_train_guncel.ipynb`; `SRNET_EPOCHS` değiştirilerek, S-UNIWARD bölümü |
+| Tablo 8 | SRNet Val AUC (900/100), 4 veri seti | `SRNET_train.ipynb`; her veri seti için `dataset_path` / `dataset_name` değiştirilerek, son epoktaki Val AUC |
+| Tablo 9 | BOSSBase ablasyonu: 3 seed (42, 123, 2026), float32 / uint8 | `Kaggle_PhaseB.ipynb`; `quantize_mode`, `compute_steganalysis_metrics`, `bootstrap_ci_95` |
+| Tablo 10 | Eğitim bütçesi ölçekleme (5–100 epok, S-UNIWARD 200) | `SRNET_train.ipynb`; `SRNET_EPOCHS` değiştirilerek, S-UNIWARD bölümü |
 | Tablo 11 | En kötü PSNR / BER ve 16 noktalı eşik geçerliliği | `alldataset_srnet_b3_metrics.csv` üzerinden |
 | Tablo 12 | Geçerli 5 yöntem için Final Score S | Tablo 11 sonuçları üzerinden |
 
 Notlar:
 
 - **HiDDeN:** Tablo 4'te yer alıyor, ama bu notebook'lardan çıkarıldığı için Tablo 4'ün HiDDeN satırı yeniden üretilemez.
-- **Tablo 9 ve 10:** Çok seed'li ve çok epoklu Phase B eğitim döngüsü bu notebook'larda yok. `Kaggle_PhaseB_guncel.ipynb` önceki Phase B sonuçlarını (`phaseB_master_results.csv`) yalnızca okur.
+- **Tablo 9 ve 10:** Çok seed'li ve çok epoklu Phase B eğitim döngüsü bu notebook'larda yok. `Kaggle_PhaseB.ipynb` önceki Phase B sonuçlarını (`phaseB_master_results.csv`) yalnızca okur.
 - **Tablo 7, 11 ve 12:** CSV'den hesaplanır; bu hesapları yapan ayrı bir kod hücresi yoktur.
 
 ### Çalıştırma sırası
 
-1. `Finetuning_training_guncel.ipynb` → `StegoBenchmark/weights/*_trained_image_mode*.pth`
-2. `SRNET_train_guncel.ipynb` → `StegoBenchmark/weights/<VeriSeti>/srnet_trained_*_04bpp.pth`
-3. `Experiment_1_guncel.ipynb` ve `Kaggle_PhaseB_guncel.ipynb` → `StegoBenchmark/results/*.csv`
+1. `Finetuning_training.ipynb` → `StegoBenchmark/weights/*_trained_image_mode*.pth`
+2. `SRNET_train.ipynb` → `StegoBenchmark/weights/<VeriSeti>/srnet_trained_*_04bpp.pth`
+3. `Experiment.ipynb` ve `Kaggle_PhaseB.ipynb` → `StegoBenchmark/results/*.csv`
 
 Öğrenmeli yöntemlerin ağırlıkları yoksa modeller rastgele ağırlıkla başlar ve uyarı verir. Bu durumda BER ≈ 0.5 olur.
 
